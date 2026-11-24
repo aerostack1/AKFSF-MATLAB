@@ -1,0 +1,20 @@
+# MATLAB autosave / backup / compiled files
+*.asv
+*.m~
+*.mex*
+slprj/
+*.mat
+
+# Octave
+octave-workspace
+
+# Generated GIFs (recorded with run_rocket_sim 'GifFile'); the README GIF is kept
+*.gif
+!AKFSF-Simulation.gif
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
