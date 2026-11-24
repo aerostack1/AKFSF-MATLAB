@@ -1,14 +1,18 @@
-function results = quantum_imu_test(full_plots)
+function results = quantum_imu_test(full_plots, make_plots)
 % QUANTUM_IMU_TEST  Compare the GNSS-denied rocket profiles (R2, R4) with progressively better inertial sensing.
 %
-%   quantum_imu_test          % table + one comparison figure per profile
-%   quantum_imu_test(true)    % also the standard rocket.plotResults figures for every case (8 figures)
-%   res = quantum_imu_test;   % also returns the logs: res(k).profile, res(k).case, res(k).log
+%   quantum_imu_test                % table + one comparison figure per profile
+%   quantum_imu_test(true)          % also the standard rocket.plotResults figures for every case (8 figures)
+%   res = quantum_imu_test;         % also returns the logs: res(k).profile, res(k).case, res(k).log
+%   res = quantum_imu_test(false, false)   % table and logs only, no figures
 %
 % Cases: A baseline MEMS/tactical IMU; B perfect IMU, filter not retuned; C perfect IMU, filter
 % retuned for quantum-grade sensors; D C + near-perfect pre-launch alignment.
 if nargin < 1
     full_plots = false;
+end
+if nargin < 2
+    make_plots = true;
 end
 cases = {
     'A baseline (MEMS / tactical IMU)',            false, false, false
@@ -55,7 +59,9 @@ for profile = [2 4]
             rocket.plotResults(L);
         end
     end
-    plotComparison(profile, cases(:, 1), logs, colors);
+    if make_plots
+        plotComparison(profile, cases(:, 1), logs, colors);
+    end
 end
 if nargout == 0
     clear results;

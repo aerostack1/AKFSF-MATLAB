@@ -10,7 +10,7 @@ octave-workspace
 
 # Generated GIFs (recorded with run_rocket_sim 'GifFile'); the README GIF is kept
 *.gif
-!AKFSF-Simulation.gif
+
 
 # OS / editor
 .DS_Store

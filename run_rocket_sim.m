@@ -7,7 +7,7 @@ function [log, sim] = run_rocket_sim(profile, varargin)
 %
 % Options (name/value):
 %   'Display'      true    animate; keys: f frame (Earth-fixed / inertial), + - zoom, [ ] speed,
-%                          space pause, r reset, F1-F4 rocket profile, 1-9,0 car profile, q/Esc quit
+%                          space pause, r reset, 1-4 / F1-F4 rocket profile, q/Esc quit
 %   'Speed'        10      simulation steps (0.1 s each) per frame
 %   'EarthFixed'   true    start in the Earth-fixed display frame (false = inertial LCI)
 %   'MaxFrames'    Inf    stop the animation after this many frames (for scripted demos/tests)
@@ -81,10 +81,9 @@ while ishandle(fig) && frames < opts.MaxFrames
                 results_plotted = false;
             otherwise
                 d = str2double(regexprep(key, '^(numpad)', ''));
-                if ~isnan(d) && d >= 0 && d <= 9
-                    close(fig);
-                    run_car_sim(d);
-                    return;
+                if ~isnan(d) && d >= 1 && d <= 4
+                    sim.reset(rocket.loadProfile(d));
+                    results_plotted = false;
                 end
         end
     end
