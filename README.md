@@ -4,7 +4,9 @@ A self-contained MATLAB port of the Technitute **AKFSF** C++ simulator: the 2D c
 (LKF / EKF / UKF exercises and capstone) and the 3D two-stage booster ascent add-on
 with its 15-state INS/GNSS error-state EKF.
 
-![AKFSF](AKFSF-Simulation.gif)
+![AKFSF car simulation](AKFSF-Simulation.gif)
+
+![AKFSF rocket simulation, profile R1](rocket_R1.gif)
 
 * Plain MATLAB, no toolboxes. Code is organised in packages (`+car`, `+rocket`, `+filters`, `+util`).
 * MATLAB figures replace the SDL window.
